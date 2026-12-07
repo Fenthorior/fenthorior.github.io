@@ -80,6 +80,16 @@ header, section { display: flex; flex-direction: column; gap: 0.75rem; }
 .title { display: flex; align-items: center; gap: 0.75rem; }
 .title img { width: 3.25rem; height: 3.25rem; border-radius: 22%; }
 .meta { color: var(--muted); font-size: 0.95rem; }
+.stores { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.store {
+  background: var(--leaf);
+  color: var(--paper);
+  font-weight: 600;
+  text-decoration: none;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+}
+.store:hover { filter: brightness(1.1); }
 footer {
   border-top: 1px solid var(--rule);
   padding-top: 1.25rem;
@@ -98,7 +108,7 @@ footer {
 
 <header>
   <h1>Fenthorior</h1>
-  <p class="lede">A small studio from Brazil. We make games and tools, a few at a time, and finish them.</p>
+  <p class="lede">A small studio from Brazil. We make games and tools, a few at a time.</p>
 </header>
 
 <section aria-labelledby="games">
@@ -111,7 +121,11 @@ footer {
         <h3>Capy Forest</h3>
       </div>
       <p>A bubble shooter about Castanha and Caju, two capybaras bringing the forests of Brazil back to life. Pop fruit across the Mata Atlântica, the Cerrado and the Pantanal, restore each sanctuary, and meet the animals and plants that come home.</p>
-      <p class="meta">For iPhone, iPad and Android. Coming soon to the App Store and Google Play.</p>
+      <p class="meta">For iPhone, iPad and Android.</p>
+      <p class="stores">
+        <a class="store" href="https://apps.apple.com/app/id6832982683">App Store</a>
+        <a class="store" href="https://play.google.com/store/apps/details?id=com.fenthorior.capyforest">Google Play</a>
+      </p>
       <p><a href="/capy-forest/privacy/">Privacy policy</a></p>
     </div>
   </div>
@@ -119,7 +133,7 @@ footer {
 
 <section aria-labelledby="contact">
   <h2 id="contact">Contact</h2>
-  <p>Questions, support and press: <a href="mailto:fenthorior@gmail.com">fenthorior@gmail.com</a></p>
+  <p>Questions, support and press: <a href="mailto:contact@fenthorior.com">contact@fenthorior.com</a></p>
 </section>
 
 <footer>
