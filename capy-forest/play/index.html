@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capy Forest: Fruit Pop — App Store &amp; Google Play</title>
+<meta name="description" content="Pop fruit at your own pace and bring the forests of Brazil back to life. Free for iPhone, iPad and Android — no forced ads.">
+<link rel="canonical" href="https://fenthorior.com/capy-forest/play/">
+<link rel="icon" href="/assets/capy-forest-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fenthorior">
+<meta property="og:title" content="Capy Forest: Fruit Pop">
+<meta property="og:description" content="Pop fruit at your own pace and bring the forests of Brazil back to life. Free for iPhone, iPad and Android — no forced ads.">
+<meta property="og:image" content="https://fenthorior.com/assets/capy-forest-icon.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="384">
+<meta property="og:image:height" content="384">
+<meta property="og:image:alt" content="Capy Forest: Fruit Pop">
+<meta property="og:url" content="https://fenthorior.com/capy-forest/play/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Capy Forest: Fruit Pop">
+<meta name="twitter:description" content="Pop fruit at your own pace and bring the forests of Brazil back to life. Free for iPhone, iPad and Android — no forced ads.">
+<meta name="twitter:image" content="https://fenthorior.com/assets/capy-forest-icon.png">
+<script>
+(function () {
+  var params = new URLSearchParams(window.location.search);
+  var src = (params.get("src") || params.get("utm_source") || "social_bio").replace(/[^a-zA-Z0-9_-]/g, "") || "social_bio";
+  var med = (params.get("med") || params.get("utm_medium") || "organic").replace(/[^a-zA-Z0-9_-]/g, "") || "organic";
+  var cmp = (params.get("c") || params.get("utm_campaign") || "calm_v2").replace(/[^a-zA-Z0-9_-]/g, "") || "calm_v2";
+
+  var referrer = encodeURIComponent("utm_source=" + src + "&utm_medium=" + med + "&utm_campaign=" + cmp);
+  var playUrl = "https://play.google.com/store/apps/details?id=com.fenthorior.capyforest&referrer=" + referrer;
+  var ct = encodeURIComponent((src + "_" + cmp).slice(0, 40));
+  var iosUrl = "https://apps.apple.com/app/apple-store/id6832982683?pt=129323350&ct=" + ct + "&mt=8";
+
+  window.__CAPY_PLAY_URL = playUrl;
+  window.__CAPY_IOS_URL = iosUrl;
+
+  var ua = navigator.userAgent || navigator.vendor || "";
+  var isAndroid = /android/i.test(ua);
+  var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+  if (isAndroid) {
+    window.location.replace(playUrl);
+  } else if (isIOS) {
+    window.location.replace(iosUrl);
+  }
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #f4f6f1;
+  --panel: #e6ece0;
+  --ink: #1d2a21;
+  --muted: #55655a;
+  --leaf: #2f6b3f;
+  --rule: #c9d3c3;
+  --display: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+  --body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #141a16;
+    --panel: #1e2821;
+    --ink: #e4ebe2;
+    --muted: #9fb0a3;
+    --leaf: #8fcf9d;
+    --rule: #33423a;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+main {
+  max-width: 44rem;
+  width: 100%;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+h1 {
+  font-family: var(--display);
+  font-size: 1.65rem;
+  font-weight: 700;
+  line-height: 1.15;
+  text-wrap: balance;
+  margin: 0;
+}
+p { margin: 0; }
+a { color: var(--leaf); text-underline-offset: 0.15em; }
+a:focus-visible { outline: 2px solid var(--leaf); outline-offset: 2px; border-radius: 2px; }
+.game {
+  background: var(--panel);
+  border-radius: 14px;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 15rem 1fr;
+}
+.game .art {
+  background: #f3c98b url("/assets/capy-forest-dawn.jpg") center 62% / cover;
+  min-height: 19rem;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 1rem;
+}
+.game .art img { width: 100%; max-width: 13rem; height: auto; }
+.game .words {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.85rem;
+}
+.title { display: flex; align-items: center; gap: 0.75rem; }
+.title img { width: 3.25rem; height: 3.25rem; border-radius: 22%; flex-shrink: 0; }
+.meta { color: var(--muted); font-size: 0.95rem; }
+.stores { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; padding-top: 0.15rem; }
+.stores a { display: block; line-height: 0; border-radius: 8px; }
+.stores .apple img { height: 2.75rem; width: auto; }
+/* Google's file carries its own clear space: a quarter of the badge's height on every side. */
+.stores .google img { height: 4.1rem; width: auto; margin: -0.675rem; }
+footer {
+  border-top: 1px solid var(--rule);
+  padding-top: 1.1rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1.25rem;
+}
+footer nav { display: flex; gap: 1rem; }
+@media (max-width: 36rem) {
+  .game { grid-template-columns: 1fr; }
+  .game .art { min-height: 15rem; }
+}
+</style>
+</head>
+<body>
+<main>
+
+<div class="game">
+  <div class="art"><img src="/assets/capy-forest-logo.png" alt="Capy Forest" width="720" height="486"></div>
+  <div class="words">
+    <div class="title">
+      <img src="/assets/capy-forest-icon.png" alt="" width="384" height="384">
+      <h1>Capy Forest: Fruit Pop</h1>
+    </div>
+    <p>A bubble shooter about Castanha and Caju, two capybaras bringing the forests of Brazil back to life. Pop fruit at your own pace across the Mata Atlântica, the Cerrado and the Pantanal — free to play, with no forced ads.</p>
+    <p class="meta">For iPhone, iPad and Android.</p>
+    <p class="stores">
+      <a id="ios-link" class="apple" href="https://apps.apple.com/app/apple-store/id6832982683?pt=129323350&amp;ct=social_bio_calm_v2&amp;mt=8"><img src="/assets/app-store-badge.svg" alt="Download on the App Store" width="120" height="40"></a>
+      <a id="play-link" class="google" href="https://play.google.com/store/apps/details?id=com.fenthorior.capyforest&amp;referrer=utm_source%3Dsocial_bio%26utm_medium%3Dorganic%26utm_campaign%3Dcalm_v2"><img src="/assets/google-play-badge.png" alt="Get it on Google Play" width="646" height="250"></a>
+    </p>
+  </div>
+</div>
+
+<footer>
+  <nav aria-label="Site">
+    <a href="/">Fenthorior</a>
+    <a href="/capy-forest/privacy/">Privacy policy</a>
+  </nav>
+  <p>© 2026 Fenthorior Soluções Digitais Ltda.</p>
+</footer>
+
+</main>
+<script>
+if (window.__CAPY_PLAY_URL) document.getElementById("play-link").href = window.__CAPY_PLAY_URL;
+if (window.__CAPY_IOS_URL) document.getElementById("ios-link").href = window.__CAPY_IOS_URL;
+</script>
+</body>
+</html>
