@@ -1,0 +1,706 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auscult — feche a Nota SOAP em segundos, sem áudio na nuvem</title>
+<meta name="description" content="Atenda sem digitar e termine cada prontuário em segundos. O Auscult ouve a consulta, separa médico e paciente e entrega a Nota SOAP pronta para você revisar — com IA rodando no seu computador.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Auscult">
+<meta property="og:title" content="Auscult — olhe o paciente nos olhos de novo">
+<meta property="og:description" content="Atenda sem digitar e feche cada Nota SOAP em segundos, com IA que roda no seu computador. Nenhum áudio vai para a nuvem.">
+<meta property="og:url" content="https://fenthorior.com/auscult/">
+<meta name="theme-color" content="#0B1B33">
+<style>
+:root{
+--ink:#0B1B33;--ink2:#22324D;--muted:#4D5C76;--line:#DCE3EE;--paper:#F5F7FB;--white:#FFFFFF;
+--blue:#0B63CE;--blue2:#3AA1FF;--sky:#E6F1FF;--navy:#081527;--navy2:#0E2242;--onnavy:#C3D0E6;
+--amber:#FFF0C7;--amberink:#734600;--green:#0C6B3A;
+--serif:ui-serif,"New York","Iowan Old Style","Palatino Linotype",Georgia,serif;
+--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+--w:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+section[id]{scroll-margin-top:76px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+img,svg{display:block}
+a{color:var(--blue)}
+a:hover{color:#084C9F}
+:focus-visible{outline:3px solid var(--blue2);outline-offset:3px;border-radius:6px}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 28px}
+.serif{font-family:var(--serif);font-weight:400;letter-spacing:-.022em;line-height:1.02}
+.serif em{font-style:italic;color:var(--blue)}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--blue)}
+.lead{font-size:20px;line-height:1.5;color:var(--ink2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font-weight:650;font-size:16px;text-decoration:none;border:1.5px solid transparent;cursor:pointer}
+.btn-p{background:var(--ink);color:#fff}
+.btn-p:hover{background:var(--blue);color:#fff}
+.btn-b{background:var(--blue);color:#fff}
+.btn-b:hover{background:#084C9F;color:#fff}
+.btn-g{background:transparent;color:var(--ink);border-color:#9FB0C9}
+.btn-g:hover{border-color:var(--ink);color:var(--ink)}
+.btn-w{background:#fff;color:var(--ink)}
+.btn-w:hover{background:var(--sky);color:var(--ink)}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:rgba(245,247,251,.9);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid rgba(220,227,238,.8)}
+.nav .wrap{display:flex;align-items:center;gap:28px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;letter-spacing:-.01em;color:var(--ink);text-decoration:none;min-height:44px}
+.nav nav{display:flex;gap:26px;margin-left:auto}
+.nav nav a{color:var(--ink2);text-decoration:none;font-size:15px;font-weight:500;min-height:44px;display:inline-flex;align-items:center}
+.nav nav a:hover{color:var(--blue)}
+.nav .btn{min-height:44px;padding:0 20px;font-size:15px}
+
+/* hero */
+.hero{padding:84px 0 0;text-align:center}
+.hero h1{font-size:clamp(46px,8.4vw,124px);max-width:11.5em;margin:18px auto 0}
+.hero .lead{max-width:640px;margin:28px auto 0}
+.cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:34px}
+.proof{display:flex;flex-wrap:wrap;gap:8px 26px;justify-content:center;margin:26px auto 0;padding:0;list-style:none;font-size:14px;color:var(--muted)}
+.proof li{display:flex;align-items:center;gap:8px}
+.proof svg{color:var(--blue)}
+.stagewrap{padding:0 20px}
+.stage{position:relative;margin:64px auto 0;max-width:1320px;border-radius:40px;padding:64px 64px 0;overflow:hidden;text-align:left;
+background:radial-gradient(60% 80% at 12% 8%,#BFE0FF 0%,rgba(191,224,255,0) 60%),radial-gradient(50% 70% at 88% 20%,#D9D4FF 0%,rgba(217,212,255,0) 62%),radial-gradient(70% 90% at 60% 110%,#7FBFFF 0%,rgba(127,191,255,0) 60%),linear-gradient(180deg,#E9F3FF,#CFE4FF)}
+.stagegrid{position:relative;min-height:560px}
+.win{width:70%;background:#fff;border-radius:18px 18px 0 0;box-shadow:0 40px 90px -30px rgba(8,21,39,.45),0 0 0 1px rgba(8,21,39,.08);overflow:hidden}
+.winbar{display:flex;align-items:center;gap:7px;height:40px;padding:0 16px;background:#F1F4F9;border-bottom:1px solid var(--line)}
+.winbar i{width:11px;height:11px;border-radius:50%;background:#C9D2E0}
+.winbar span{margin:0 auto;font-size:12.5px;color:var(--muted);font-weight:600;transform:translateX(-24px)}
+.winbody{display:grid;grid-template-columns:168px minmax(0,1fr);min-height:520px}
+.side{background:#F7F9FC;border-right:1px solid var(--line);padding:18px 12px;font-size:14px}
+.side .b{display:flex;align-items:center;gap:8px;font-weight:700;margin:0 6px 16px}
+.side span.it{display:block;padding:9px 10px;border-radius:9px;color:var(--ink2);font-weight:500}
+.side span.on{background:#E3EEFC;color:var(--blue);font-weight:650}
+.side .lock{margin:150px 6px 0;font-size:12px;color:var(--muted);line-height:1.4}
+.consult{padding:22px 26px}
+.chead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.chead b{font-size:17px}
+.rec{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:650;color:#A01B1B;background:#FDECEC;border-radius:999px;padding:6px 12px;white-space:nowrap}
+.rec i{width:8px;height:8px;border-radius:50%;background:#D12B2B}
+.turn{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;padding:9px 0;font-size:14.5px;line-height:1.45}
+.turn s{text-decoration:none;font-size:11px;font-weight:750;letter-spacing:.08em;text-transform:uppercase;padding-top:3px}
+.turn .m{color:var(--blue)}
+.turn .p{color:#6B3FB0}
+.wave{display:flex;align-items:center;gap:3px;height:34px;margin-top:14px}
+.wave i{width:3px;border-radius:2px;background:var(--blue2);height:30%;animation:w 1.3s ease-in-out infinite}
+.wave i:nth-child(3n){height:80%;animation-delay:.2s}
+.wave i:nth-child(3n+1){height:52%;animation-delay:.45s}
+.wave i:nth-child(5n){height:100%;animation-delay:.7s}
+@keyframes w{50%{transform:scaleY(.45)} }
+.note{position:absolute;right:0;top:70px;width:41%;background:#fff;border-radius:20px;padding:24px 26px;box-shadow:0 50px 100px -30px rgba(8,21,39,.55),0 0 0 1px rgba(8,21,39,.07)}
+.note h3{font-family:var(--serif);font-weight:400;font-size:26px;letter-spacing:-.01em;margin-bottom:4px}
+.note .sub{font-size:12.5px;color:var(--muted);margin-bottom:14px}
+.soap{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;padding:11px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.45}
+.soap b{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--sky);color:var(--blue);font-size:13px}
+.soap strong{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.vf{background:var(--amber);color:var(--amberink);border-radius:6px;padding:1px 7px;font-weight:650;font-size:12.5px;white-space:nowrap}
+.float{position:absolute;left:36%;bottom:44px;display:flex;align-items:center;gap:10px;background:var(--ink);color:#fff;border-radius:14px;padding:12px 16px;font-size:13.5px;font-weight:600;box-shadow:0 24px 50px -16px rgba(8,21,39,.7)}
+.float svg{color:#7FC0FF}
+.cap{font-size:12.5px;color:var(--muted);text-align:center;margin-top:14px;padding:0 20px}
+
+/* done band */
+.done{background:var(--navy);color:#fff;margin-top:110px;padding:120px 0}
+.donegrid{display:grid;grid-template-columns:240px minmax(0,1fr);gap:48px;align-items:center}
+.done .k{font-size:17px;font-weight:650;line-height:1.4}
+.done ul{list-style:none;margin:0;padding:0}
+.done li{font-family:var(--serif);font-size:clamp(30px,4.6vw,62px);letter-spacing:-.02em;line-height:1.22;color:#8FA6CC}
+.done li.hi{color:#fff}
+.done li span{display:block;font-family:var(--sans);font-size:15px;line-height:1.4;letter-spacing:0;color:var(--onnavy);margin:2px 0 14px}
+
+/* demo video */
+.demo{background:#fff;border-bottom:1px solid var(--line)}
+.demohead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:end}
+.videoframe{margin-top:48px;border-radius:28px;overflow:hidden;background:var(--navy);box-shadow:0 40px 90px -28px rgba(8,21,39,.35),0 0 0 1px rgba(8,21,39,.08);aspect-ratio:16/9}
+.videoframe video{display:block;width:100%;height:100%;object-fit:cover;background:var(--navy)}
+.demometa{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;justify-content:space-between;margin-top:20px;font-size:14.5px;color:var(--muted)}
+.demometa span{display:inline-flex;align-items:center;gap:8px}
+.demometa svg{color:var(--blue)}
+
+/* ledger before/after */
+.sec{padding:130px 0}
+.h2{font-size:clamp(38px,5.6vw,76px)}
+.ba{margin-top:64px;border-top:2px solid var(--ink)}
+.barow{display:grid;grid-template-columns:200px minmax(0,1fr) minmax(0,1fr);gap:36px;padding:30px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.barow.head{padding:16px 0;font-size:12px;font-weight:750;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.barow.head .y{font-family:var(--sans);font-size:12px;letter-spacing:.14em;color:var(--blue)}
+.barow .t{font-size:14px;font-weight:700;color:var(--muted)}
+.barow .n{font-size:19px;color:var(--muted);line-height:1.4}
+.barow .y{font-family:var(--serif);font-size:clamp(22px,2.5vw,30px);letter-spacing:-.012em;line-height:1.22;color:var(--ink)}
+
+/* annotated note */
+.anno{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.annogrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:72px;align-items:start}
+.sticky{position:sticky;top:110px}
+.sticky p{margin-top:22px}
+.points{list-style:none;margin:40px 0 0;padding:0;counter-reset:p}
+.points li{counter-increment:p;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:18px 0;border-top:1px solid var(--line);font-size:16px;color:var(--ink2)}
+.points li::before{content:counter(p);font-family:var(--serif);font-size:30px;line-height:1;color:var(--blue)}
+.points b{display:block;color:var(--ink);font-size:17px;margin-bottom:2px}
+.doc{background:var(--paper);border-radius:28px;padding:48px 52px;border:1px solid var(--line)}
+.doc .dh{display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding-bottom:18px;border-bottom:2px solid var(--ink);margin-bottom:8px}
+.doc .dh h3{font-family:var(--serif);font-weight:400;font-size:34px;letter-spacing:-.015em}
+.doc .dh span{font-size:13px;color:var(--muted)}
+.dsec{display:grid;grid-template-columns:64px minmax(0,1fr);gap:20px;padding:22px 0;border-bottom:1px solid var(--line)}
+.dsec .l{font-family:var(--serif);font-size:54px;line-height:.9;color:var(--blue)}
+.dsec strong{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.dsec p{font-size:16.5px;line-height:1.55}
+.check{margin-top:14px;background:#fff;border:1px solid #EBD9A6;border-radius:12px;padding:14px 16px;font-size:14.5px}
+.check b{display:block;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--amberink);margin-bottom:4px}
+.check q{display:block;margin-top:8px;font-style:italic;color:var(--ink2);quotes:"“" "”"}
+.approve{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:24px;font-size:14px;color:var(--muted)}
+.approve span.ok{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;border-radius:999px;padding:10px 18px;font-weight:650}
+
+/* day */
+.day{margin-top:72px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;position:relative}
+.day::before{content:"";position:absolute;left:0;right:0;top:11px;height:2px;background:linear-gradient(90deg,var(--blue2),var(--blue))}
+.stop{padding:0 36px 0 0;position:relative}
+.stop::before{content:"";display:block;width:24px;height:24px;border-radius:50%;background:var(--paper);border:6px solid var(--blue);position:relative;z-index:1}
+.stop .when{margin-top:22px;font-size:12px;font-weight:750;letter-spacing:.14em;text-transform:uppercase;color:var(--blue)}
+.stop h3{font-family:var(--serif);font-weight:400;font-size:32px;letter-spacing:-.015em;line-height:1.12;margin:10px 0 12px}
+.stop p{color:var(--ink2);font-size:16.5px}
+.mini{margin-top:24px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;font-size:14px;box-shadow:0 20px 40px -28px rgba(8,21,39,.35)}
+.mini .q{background:var(--blue);color:#fff;border-radius:14px 14px 4px 14px;padding:10px 14px;margin-left:18%;font-weight:550}
+.mini .a{background:var(--paper);border-radius:14px 14px 14px 4px;padding:10px 14px;margin:10px 12% 0 0;color:var(--ink2)}
+.mini .src{font-size:12px;color:var(--muted);margin-top:8px}
+.mini .autobar{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#EEF7F2;border:1px solid #C6E6D4;color:#0A552E;border-radius:12px;padding:12px 14px;font-weight:650;font-size:13.5px}
+.mini .autobar span{display:inline-flex;align-items:center;gap:8px}
+.mini .autobar i{width:9px;height:9px;border-radius:50%;background:#159A53;flex:none}
+.mini .autobar small{font-weight:600;font-size:12px;color:var(--muted)}
+.tl{list-style:none;margin:0;padding:0 0 0 18px;border-left:2px solid var(--line)}
+.tl li{position:relative;padding:0 0 14px 6px;color:var(--ink2)}
+.tl li:last-child{padding-bottom:0}
+.tl li::before{content:"";position:absolute;left:-25px;top:6px;width:10px;height:10px;border-radius:50%;background:#fff;border:2px solid var(--blue)}
+.tl b{display:block;font-size:12px;color:var(--muted);font-weight:650}
+
+/* privacy */
+.priv{padding:0 20px}
+.privbox{max-width:1320px;margin:0 auto;border-radius:40px;padding:110px 0 100px;color:#fff;background:radial-gradient(60% 90% at 85% 0%,#1C4FA8 0%,rgba(28,79,168,0) 60%),radial-gradient(50% 80% at 0% 100%,#123A7C 0%,rgba(18,58,124,0) 60%),var(--navy)}
+.priv .eyebrow{color:#8CC4FF}
+.priv h2{font-size:clamp(42px,7.4vw,108px);max-width:12em;margin-top:18px}
+.priv h2 em{color:#8CC4FF}
+.priv .lead{color:var(--onnavy);max-width:620px;margin-top:28px}
+.ledger{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:64px;margin-top:72px}
+.ledger h3{font-size:12px;font-weight:750;letter-spacing:.14em;text-transform:uppercase;color:#8CC4FF;padding-bottom:14px;border-bottom:1px solid #2B436B}
+.ledger ul{list-style:none;margin:0;padding:0}
+.ledger li{padding:18px 0;border-bottom:1px solid #1F3356;color:var(--onnavy);font-size:16px}
+.ledger li b{display:block;color:#fff;font-family:var(--serif);font-weight:400;font-size:25px;letter-spacing:-.01em;margin-bottom:3px}
+.ledger code{font-family:var(--mono);font-size:14px;color:#BFDCFF;background:#12284B;padding:2px 7px;border-radius:6px}
+.tech{display:flex;flex-wrap:wrap;gap:10px;margin-top:44px}
+.tech span{border:1px solid #2B436B;border-radius:999px;padding:9px 16px;font-size:14px;color:var(--onnavy)}
+
+/* pricing */
+.pricehead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:end}
+.plans{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px;margin-top:56px}
+.plan{border-radius:32px;padding:44px 46px}
+.plan.md{background:var(--ink);color:#fff;position:relative}
+.plan.cl{background:#fff;border:1px solid var(--line);display:flex;flex-direction:column}
+.plan .who{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.plan .who b{font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+.plan.md .who b{color:#8CC4FF}
+.plan.cl .who b{color:var(--blue)}
+.tog{display:inline-flex;background:#1B3157;border-radius:999px;padding:4px;position:relative}
+.tog input{position:absolute;opacity:0;width:1px;height:1px}
+.tog label{min-height:44px;display:inline-flex;align-items:center;gap:8px;padding:0 18px;border-radius:999px;font-size:14.5px;font-weight:650;color:var(--onnavy);cursor:pointer}
+.tog label small{font-size:11.5px;font-weight:750;color:#9BE0B8}
+.plan:not(:has(#bm:checked)) label[for="ba"],.plan:has(#bm:checked) label[for="bm"]{background:#fff;color:var(--ink)}
+.plan:not(:has(#bm:checked)) label[for="ba"] small{color:var(--green)}
+.tog input:focus-visible+label{outline:3px solid var(--blue2);outline-offset:2px}
+.plan:has(#bm:checked) .pa,.plan:not(:has(#bm:checked)) .pm{display:none}
+.amount{display:flex;align-items:baseline;gap:12px;margin-top:38px;flex-wrap:wrap}
+.amount b{font-family:var(--serif);font-weight:400;font-size:clamp(72px,9vw,128px);letter-spacing:-.035em;line-height:.9}
+.amount span{font-size:17px;color:var(--onnavy)}
+.terms{margin-top:16px;color:var(--onnavy);font-size:16px;max-width:30em}
+.plan .btn{margin-top:30px;width:100%}
+.incl{list-style:none;margin:30px 0 0;padding:26px 0 0;border-top:1px solid #23395F;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px;font-size:15px;color:var(--onnavy)}
+.incl li,.cl ul li{display:flex;gap:10px;align-items:flex-start}
+.incl svg{color:#8CC4FF;flex:none;margin-top:3px}
+.cl h3{font-family:var(--serif);font-weight:400;font-size:38px;letter-spacing:-.018em;line-height:1.08;margin-top:38px}
+.cl p{margin-top:14px;color:var(--ink2);font-size:16px}
+.cl ul{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:12px;font-size:15.5px;color:var(--ink2)}
+.cl ul svg{color:var(--blue);flex:none;margin-top:3px}
+.cl .btn{margin-top:auto}
+.cl .sp{height:30px}
+.guar{display:grid;grid-template-columns:auto minmax(0,1fr);gap:34px;align-items:center;margin-top:24px;padding:34px 46px;border-radius:32px;background:var(--sky)}
+.guar .seven{font-family:var(--serif);font-size:112px;line-height:.8;color:var(--blue);letter-spacing:-.04em}
+.guar b{display:block;font-family:var(--serif);font-weight:400;font-size:30px;letter-spacing:-.015em;margin-bottom:6px}
+.guar p{color:var(--ink2);font-size:16px;max-width:52em}
+
+/* why */
+.why{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:80px;margin-top:120px;padding-top:72px;border-top:2px solid var(--ink)}
+.why h2{font-size:clamp(32px,3.8vw,52px);line-height:1.06}
+.why .intro{margin-top:22px;color:var(--ink2)}
+.reasons{list-style:none;margin:0;padding:0}
+.reasons li{display:grid;grid-template-columns:86px minmax(0,1fr);gap:8px;padding:0 0 34px;margin-bottom:34px;border-bottom:1px solid var(--line)}
+.reasons li:last-child{margin-bottom:0;border-bottom:0;padding-bottom:0}
+.reasons .n{font-family:var(--serif);font-size:64px;line-height:.85;color:var(--blue);letter-spacing:-.03em}
+.reasons h3{font-family:var(--serif);font-weight:400;font-size:28px;letter-spacing:-.014em;line-height:1.15;margin-bottom:8px}
+.reasons p{color:var(--ink2);font-size:16.5px}
+.reasons code{font-family:var(--mono);font-size:14.5px;background:#E6EDF7;padding:1px 6px;border-radius:5px}
+
+/* faq */
+.faq{background:#fff;border-top:1px solid var(--line)}
+.faqgrid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:80px;align-items:start}
+details{border-bottom:1px solid var(--line)}
+details:first-of-type{border-top:2px solid var(--ink)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:76px;padding:14px 0;font-family:var(--serif);font-size:24px;letter-spacing:-.012em;line-height:1.2}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--sans);font-size:28px;font-weight:300;color:var(--blue);flex:none;transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 40px 26px 0;color:var(--ink2);font-size:16.5px}
+
+/* final */
+.final{padding:110px 20px 20px}
+.finalbox{max-width:1320px;margin:0 auto;border-radius:40px;padding:120px 28px 56px;text-align:center;background:radial-gradient(50% 80% at 10% 0%,#BFE0FF 0%,rgba(191,224,255,0) 60%),radial-gradient(50% 80% at 92% 30%,#D9D4FF 0%,rgba(217,212,255,0) 62%),linear-gradient(180deg,#E9F3FF,#CFE4FF)}
+.finalbox h2{font-size:clamp(44px,7.6vw,112px);max-width:10.5em;margin:0 auto}
+.finalbox .lead{max-width:560px;margin:26px auto 0}
+.dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:980px;margin:84px auto 0;text-align:left}
+.dlrow{background:rgba(255,255,255,.86);border-radius:24px;padding:26px 28px;display:flex;flex-direction:column;gap:10px}
+.dlrow .os{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px}
+.dlrow .tag{font-size:11px;font-weight:750;letter-spacing:.1em;text-transform:uppercase;background:#DDE6F3;color:var(--ink2);border-radius:999px;padding:4px 10px}
+.dlrow p{font-size:14.5px;color:var(--ink2)}
+.dlrow .btn{align-self:flex-start;margin-top:auto;min-height:46px;font-size:15px;padding:0 20px}
+
+footer{padding:64px 0 56px;font-size:14.5px;color:var(--muted)}
+.foot{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,3fr);gap:48px}
+.foot p{max-width:46em}
+.foot p+p{margin-top:10px}
+.foot nav{display:grid;gap:4px;align-content:start}
+.foot nav a{min-height:44px;display:inline-flex;align-items:center}
+
+@media (max-width:1020px){
+.nav nav{display:none}.nav .btn{margin-left:auto}
+.stage{padding:36px 24px 0;border-radius:28px}
+.stagegrid{min-height:0}
+.win{width:100%;border-radius:18px}
+.note{position:relative;right:auto;top:auto;width:auto;margin:-60px 0 20px 10%}
+.float{position:relative;left:auto;bottom:auto;margin:0 0 28px;display:inline-flex}
+.donegrid,.demohead,.annogrid,.pricehead,.plans,.why,.faqgrid,.foot{grid-template-columns:minmax(0,1fr);gap:40px}
+.sticky{position:static}
+.barow{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.barow .t{grid-column:1/-1}
+.barow.head .t{display:none}
+.day{grid-template-columns:minmax(0,1fr);gap:48px}
+.day::before{left:11px;right:auto;top:0;bottom:0;width:2px;height:auto}
+.stop{padding:0 0 0 44px}
+.stop::before{position:absolute;left:0;top:0}
+.stop .when{margin-top:0;padding-top:3px}
+.ledger{grid-template-columns:minmax(0,1fr);gap:44px}
+.sec{padding:90px 0}.done{padding:84px 0;margin-top:80px}
+.privbox,.finalbox{border-radius:28px}
+.why{margin-top:80px}
+.cl .sp{display:none}.cl .btn{margin-top:30px}
+}
+@media (max-width:640px){
+body{font-size:16px}
+.wrap{padding:0 20px}
+.hero{padding-top:52px}
+.lead{font-size:18px}
+.stagewrap{padding:0 10px}
+.stage{padding:20px 14px 0}
+.winbody{grid-template-columns:minmax(0,1fr);min-height:0}.side{display:none}
+.consult{padding:18px}
+.turn{grid-template-columns:minmax(0,1fr);gap:2px}
+.note{margin:-30px 0 18px 0;padding:20px}
+.barow{grid-template-columns:minmax(0,1fr);gap:8px;padding:24px 0}
+.barow.head{display:none}
+.barow .n::before{content:"Hoje: ";font-weight:700}
+.doc{padding:28px 22px;border-radius:22px}
+.videoframe{margin-top:32px;border-radius:20px}
+.dsec{grid-template-columns:40px minmax(0,1fr);gap:12px}.dsec .l{font-size:40px}
+.plan{padding:30px 24px;border-radius:26px}
+.incl{grid-template-columns:minmax(0,1fr)}
+.guar{grid-template-columns:minmax(0,1fr);gap:14px;padding:28px 24px;border-radius:26px}
+.guar .seven{font-size:84px}
+.reasons li{grid-template-columns:54px minmax(0,1fr)}.reasons .n{font-size:44px}
+summary{font-size:21px}
+details p{padding-right:0}
+.dl{grid-template-columns:minmax(0,1fr)}
+.finalbox{padding:80px 20px 28px}
+.privbox{padding:76px 0 70px}
+.priv{padding:0 10px}.final{padding:80px 10px 10px}
+.btn{width:100%}.nav .btn{width:auto}.dlrow .btn{align-self:stretch}
+}
+@media (prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
+.wave i{animation:none}
+summary::after{transition:none}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+<div class="wrap">
+<a class="brand" href="#topo" aria-label="Auscult, início">
+<svg width="30" height="30" viewBox="0 0 1024 1024" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3AA1FF"></stop><stop offset=".55" stop-color="#0E73E0"></stop><stop offset="1" stop-color="#0A56C8"></stop></linearGradient></defs><rect width="1024" height="1024" rx="232" fill="url(#g)"></rect><polyline points="150,512 350,512 398,456 446,568 492,512 560,512 604,296 648,728 692,512 760,512 806,456 854,568 880,512" fill="none" stroke="#fff" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"></polyline></svg>
+Auscult</a>
+<nav aria-label="Seções">
+<a href="#demo">Demonstração</a>
+<a href="#nota">A nota</a>
+<a href="#dia">No seu dia</a>
+<a href="#sigilo">Sigilo</a>
+<a href="#precos">Preços</a>
+<a href="#duvidas">Dúvidas</a>
+</nav>
+<a class="btn btn-p" href="#precos">Assinar</a>
+</div>
+</header>
+
+<main id="topo">
+
+<section class="hero">
+<div class="wrap">
+<p class="eyebrow">Para médicos de consultório · IA que roda no seu computador</p>
+<h1 class="serif">Olhe o paciente nos olhos <em>de novo.</em></h1>
+<p class="lead">Atenda sem digitar e feche cada prontuário em segundos, não no fim do dia. Você nem precisa apertar iniciar: o Auscult percebe sozinho quando a consulta começa e termina, separa médico e paciente e entrega a Nota SOAP pronta — com IA rodando no seu computador.</p>
+<div class="cta">
+<a class="btn btn-p" href="#precos">Assinar com 7 dias de garantia</a>
+<a class="btn btn-g" href="#demo">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="7,5 19,12 7,19"></polygon></svg>Ver em 90 segundos</a>
+<a class="btn btn-g" href="https://downloads.fenthorior.com/auscult/Auscult-0.18.0-arm64.dmg">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"></path></svg>Baixar para Mac</a>
+</div>
+<ul class="proof">
+<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg>Detecta a consulta sem você clicar</li>
+<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg>Nenhum áudio vai para a nuvem</li>
+<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg>Funciona até sem internet</li>
+<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg>Prontuários protegidos por senha</li>
+</ul>
+</div>
+
+<div class="stagewrap">
+<div class="stage">
+<div class="stagegrid">
+<div class="win">
+<div class="winbar"><i></i><i></i><i></i><span>Auscult</span></div>
+<div class="winbody">
+<div class="side">
+<div class="b"><svg width="20" height="20" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="232" fill="#0E73E0"></rect><polyline points="150,512 350,512 398,456 446,568 492,512 560,512 604,296 648,728 692,512 760,512 806,456 854,568 880,512" fill="none" stroke="#fff" stroke-width="56" stroke-linecap="round" stroke-linejoin="round"></polyline></svg>Auscult</div>
+<span class="it on">Início</span>
+<span class="it">Pacientes</span>
+<span class="it">Configurações</span>
+<p class="lock">Prontuários protegidos neste computador.</p>
+</div>
+<div class="consult">
+<div class="chead"><b>Consulta em andamento</b><span class="rec"><i></i>Gravando · 04:12</span></div>
+<div class="turn"><s class="m">Médico</s><span>Bom dia. O que trouxe você aqui hoje?</span></div>
+<div class="turn"><s class="p">Paciente</s><span>Faz uns dez dias que estou com dor de cabeça quase todo fim de tarde.</span></div>
+<div class="turn"><s class="m">Médico</s><span>Onde dói? Vem com náusea ou incômodo com a luz?</span></div>
+<div class="turn"><s class="p">Paciente</s><span>Aperta dos dois lados, tipo uma faixa. Náusea não. Tenho dormido mal e passo o dia na tela.</span></div>
+<div class="turn"><s class="m">Médico</s><span>Tomou alguma coisa para a dor?</span></div>
+<div class="turn"><s class="p">Paciente</s><span>Um analgésico comum, umas duas vezes na semana. Melhora um pouco.</span></div>
+<div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</div>
+</div>
+</div>
+
+<div class="note">
+<h3>Nota SOAP</h3>
+<p class="sub">Gerada neste computador · aguardando a sua revisão</p>
+<div class="soap"><b>S</b><div><strong>Subjetivo</strong>Cefaleia há cerca de 10 dias, bilateral, em aperto, no fim da tarde. Nega náusea. Sono ruim e uso prolongado de tela.</div></div>
+<div class="soap"><b>O</b><div><strong>Objetivo</strong>Bom estado geral. Exame neurológico sumário sem alterações. PA 120×80 mmHg <span class="vf">verificar</span></div></div>
+<div class="soap"><b>A</b><div><strong>Avaliação</strong>Quadro compatível com cefaleia do tipo tensional, a critério médico.</div></div>
+<div class="soap"><b>P</b><div><strong>Plano</strong>Higiene do sono e pausas no trabalho. Analgésico simples se necessário. Retorno em 30 dias.</div></div>
+</div>
+
+<div class="float"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>Tudo isso aconteceu sem internet</div>
+</div>
+</div>
+</div>
+<p class="cap">Exemplo ilustrativo, com consulta fictícia. A nota é sempre um rascunho que você revisa e aprova.</p>
+</section>
+
+<section class="done" aria-labelledby="feito">
+<div class="wrap donegrid">
+<p class="k" id="feito">Quando o paciente sai da sala, você não começa a digitar. O Auscult já:</p>
+<ul>
+<li>transcreveu a consulta inteira</li>
+<li>separou quem disse o quê <span>Médico · Paciente</span></li>
+<li class="hi">montou a Nota SOAP pronta</li>
+<li>marcou o que vale conferir <span>alerta “verificar” no que não estava na fala</span></li>
+<li>organizou o histórico do paciente</li>
+</ul>
+</div>
+</section>
+
+<section class="sec demo" id="demo" aria-labelledby="demoh">
+<div class="wrap">
+<div class="demohead">
+<div>
+<p class="eyebrow">Demonstração · 1 min 38 s</p>
+<h2 class="serif h2" id="demoh" style="margin-top:16px">Veja o Auscult em <em>ação.</em></h2>
+</div>
+<p class="lead">Da detecção automática da consulta à Nota SOAP revisada, histórico do paciente e funcionamento com o Wi-Fi desligado — tudo em menos de dois minutos.</p>
+</div>
+<div class="videoframe">
+<video controls playsinline preload="metadata" poster="https://downloads.fenthorior.com/auscult/auscult-showcase-poster.jpg" aria-label="Demonstração do Auscult em 1 minuto e 38 segundos">
+<source src="https://downloads.fenthorior.com/auscult/auscult-showcase.mp4" type="video/mp4">
+Seu navegador não suporta reprodução de vídeo HTML5.
+</video>
+</div>
+<div class="demometa">
+<span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>Com narração e legendas em português</span>
+<span>Consulta fictícia ilustrativa · 1m38</span>
+</div>
+</div>
+</section>
+
+<section class="sec" aria-labelledby="antes">
+<div class="wrap">
+<p class="eyebrow">O que muda</p>
+<h2 class="serif h2" id="antes" style="max-width:13em;margin-top:16px">Recupere os minutos perdidos em <em>cada consulta.</em></h2>
+<p class="lead" style="max-width:640px;margin-top:24px">Cinco ou dez minutos digitando depois de cada paciente viram horas toda semana — atrasando a agenda ou roubando a sua noite. Com o Auscult, a nota fica pronta enquanto você atende.</p>
+<div class="ba">
+<div class="barow head"><span class="t"></span><span>Hoje</span><span class="y">Com o Auscult</span></div>
+<div class="barow"><span class="t">Durante a consulta</span><span class="n">Você divide a atenção entre o paciente e o teclado — ou esquece de apertar gravar.</span><span class="y">Você não aperta nada e não digita. Só conversa.</span></div>
+<div class="barow"><span class="t">Entre um paciente e outro</span><span class="n">Corre para escrever o prontuário antes do próximo — ou deixa acumular.</span><span class="y">A Nota SOAP já está pronta. Você só revisa e aprova em segundos.</span></div>
+<div class="barow"><span class="t">No fim do expediente</span><span class="n">Os prontuários atrasados viram tarefa de casa, escritos de memória.</span><span class="y">Você fecha o consultório com todos os prontuários em dia.</span></div>
+<div class="barow"><span class="t">Na consulta de retorno</span><span class="n">Perde tempo relendo evoluções antigas para lembrar do caso.</span><span class="y">O histórico está organizado — e você pode perguntar direto para a IA.</span></div>
+<div class="barow"><span class="t">Na privacidade do paciente</span><span class="n">Outras IAs médicas em nuvem enviam a voz do paciente para servidores de terceiros.</span><span class="y">Nenhum áudio sai do seu computador.</span></div>
+</div>
+</div>
+</section>
+
+<section class="sec anno" id="nota" aria-labelledby="notah">
+<div class="wrap annogrid">
+<div class="sticky">
+<p class="eyebrow">A nota</p>
+<h2 class="serif h2" id="notah" style="margin-top:16px">Uma nota que mostra <em>onde olhar.</em></h2>
+<p class="lead">O Auscult não pede fé cega. Ele revisa a própria nota comparando com o que foi falado e destaca exatamente o que precisa da sua confirmação.</p>
+<ol class="points">
+<li><div><b>Subjetivo, Objetivo, Avaliação e Plano</b>Escritos em português do Brasil, com as falas separadas entre Médico e Paciente.</div></li>
+<li><div><b>Alerta “verificar”</b>Aparece sempre que alguma informação da nota não foi dita claramente na conversa.</div></li>
+<li><div><b>Conferir afirmação</b>Um clique mostra o trecho exato da conversa ao lado da nota, para você checar em segundos.</div></li>
+<li><div><b>A palavra final é sempre sua</b>Nada entra no prontuário sem a sua aprovação. Edite o que quiser e confirme.</div></li>
+</ol>
+</div>
+<div class="doc">
+<div class="dh"><h3>Nota SOAP</h3><span>Exemplo ilustrativo</span></div>
+<div class="dsec"><span class="l" aria-hidden="true">S</span><div><strong>Subjetivo</strong><p>Cefaleia há cerca de 10 dias, bilateral, em aperto, predominando no fim da tarde. Nega náusea. Refere sono ruim e uso prolongado de computador.</p></div></div>
+<div class="dsec"><span class="l" aria-hidden="true">O</span><div><strong>Objetivo</strong><p>Bom estado geral. Exame neurológico sumário sem alterações. PA 120×80 mmHg <span class="vf">verificar</span></p>
+<div class="check"><b>Conferir afirmação</b>Não encontrei na conversa o valor da pressão arterial. Confirme antes de aprovar.<q>Vou medir a sua pressão… está boa.</q></div></div></div>
+<div class="dsec"><span class="l" aria-hidden="true">A</span><div><strong>Avaliação</strong><p>Quadro compatível com cefaleia do tipo tensional, a critério médico.</p></div></div>
+<div class="dsec"><span class="l" aria-hidden="true">P</span><div><strong>Plano</strong><p>Orientações de higiene do sono e pausas no trabalho. Analgésico simples se necessário. Retorno em 30 dias.</p></div></div>
+<div class="approve"><span>1 afirmação para conferir</span><span class="ok"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg>Revisar e aprovar</span></div>
+</div>
+</div>
+</section>
+
+<section class="sec" id="dia" aria-labelledby="diah">
+<div class="wrap">
+<p class="eyebrow">Na rotina do consultório</p>
+<h2 class="serif h2" id="diah" style="max-width:12em;margin-top:16px">Ganhe tempo antes, durante e depois de <em>cada paciente.</em></h2>
+<div class="day">
+<div class="stop">
+<p class="when">Antes do paciente entrar</p>
+<h3>Lembre em segundos o que ficou combinado.</h3>
+<p>Com o Perguntar à IA, você faz uma pergunta simples em português e recebe a resposta direto das consultas anteriores daquele paciente.</p>
+<div class="mini">
+<div class="q">O que orientei sobre o sono no último retorno?</div>
+<div class="a">Você orientou higiene do sono: horário fixo para deitar e nada de tela na última hora da noite.</div>
+<p class="src">Exemplo ilustrativo · com base na consulta de retorno</p>
+</div>
+</div>
+<div class="stop">
+<p class="when">Durante a consulta</p>
+<h3>Zero cliques. Só comece a atender.</h3>
+<p>Com a Escuta ativa, o Auscult percebe sozinho quando a consulta começa, aguarda em silêncio durante o exame físico, identifica quando termina — e até separa a chegada do próximo paciente. Você não precisa lembrar de apertar nada, e pode pausar quando quiser.</p>
+<div class="mini">
+<div class="autobar"><span><i></i>Escuta ativa</span><small>Automático</small></div>
+<div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<p class="src">Detecta início, exame físico e fim da consulta sem clicar · pause em 1 clique</p>
+</div>
+</div>
+<div class="stop">
+<p class="when">Ao fim da consulta</p>
+<h3>Prontuário em dia, sem acumular.</h3>
+<p>Você revisa a Nota SOAP em segundos e cada atendimento já alimenta o histórico daquele paciente na aba Pacientes. No próximo retorno, tudo está em ordem.</p>
+<div class="mini">
+<ul class="tl">
+<li><b>Primeira consulta</b>Cefaleia em aperto, bilateral, há 10 dias. Sono ruim.</li>
+<li><b>Retorno · 30 dias</b>Melhora parcial. Mantém dor em dias de mais tela.</li>
+<li><b>Retorno · 90 dias</b>Episódios raros. Sono regularizado.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="priv" id="sigilo" aria-labelledby="sigiloh">
+<div class="privbox">
+<div class="wrap">
+<p class="eyebrow">Sigilo médico e LGPD</p>
+<h2 class="serif" id="sigiloh">A consulta fica onde aconteceu: <em>no seu consultório.</em></h2>
+<p class="lead">A inteligência artificial do Auscult roda dentro do seu próprio computador. Nenhum áudio, transcrição, nota ou dado do paciente é enviado para a internet — nunca. Não existe risco de vazamento em uma nuvem que nunca recebeu nada.</p>
+<div class="ledger">
+<div>
+<h3>Fica só no seu computador</h3>
+<ul>
+<li><b>O áudio da consulta</b>Gravado, transcrito e processado direto na sua máquina.</li>
+<li><b>A transcrição e a Nota SOAP</b>Escritas pela inteligência artificial instalada no seu computador.</li>
+<li><b>Os prontuários</b>Salvos com criptografia forte e protegidos pela sua senha. Ninguém abre sem ela.</li>
+<li><b>As suas perguntas à IA</b>Respondidas sem internet, usando apenas as consultas salvas ali.</li>
+</ul>
+</div>
+<div>
+<h3>Quando o Auscult usa a internet</h3>
+<ul>
+<li><b>Para baixar e atualizar a IA</b>Na primeira instalação e quando lançamos melhorias na inteligência artificial.</li>
+<li><b>Para confirmar sua assinatura</b>Na ativação e periodicamente na renovação do plano. Nenhum dado clínico é enviado.</li>
+<li><b>Funciona até 7 dias sem internet</b>Se a conexão do consultório cair, você continua atendendo normalmente. Sua rotina não para.</li>
+</ul>
+</div>
+</div>
+<div class="tech">
+<span>IA 100% no seu computador</span><span>Protegido por senha</span><span>Funciona sem internet</span><span>Sem robô na consulta</span><span>Zero áudio na nuvem</span>
+</div>
+<div class="cta" style="justify-content:flex-start;margin-top:48px"><a class="btn btn-w" href="#precos">Assinar com 7 dias de garantia</a></div>
+</div>
+</div>
+</section>
+
+<section class="sec" id="precos" aria-labelledby="precosh">
+<div class="wrap">
+<div class="pricehead">
+<div>
+<p class="eyebrow">Preços</p>
+<h2 class="serif h2" id="precosh" style="margin-top:16px">Preço fixo. Consultas <em>ilimitadas.</em></h2>
+</div>
+<p class="lead">Outras IAs médicas cobram assinatura e ainda enviam a voz dos seus pacientes para servidores na nuvem. No Auscult o preço é fixo, as consultas são ilimitadas e tudo fica no seu computador.</p>
+</div>
+
+<div class="plans">
+<div class="plan md">
+<div class="who"><b>Médico · 1 usuário</b>
+<div class="tog" role="radiogroup" aria-label="Período de cobrança">
+<input type="radio" name="bill" id="ba"><label for="ba">Anual <small>17% off</small></label>
+<input type="radio" name="bill" id="bm"><label for="bm">Mensal</label>
+</div>
+</div>
+<div class="pa">
+<div class="amount"><b>R$ 249</b><span>por mês, no plano anual · recomendado</span></div>
+<p class="terms">R$ 2.988 por ano, 17% de desconto em relação ao mensal. PIX, boleto ou cartão de crédito, com NFS-e.</p>
+<a class="btn btn-w" href="https://www.asaas.com/000/c/4p8rheghtsv16de2">Assinar o plano anual</a>
+</div>
+<div class="pm">
+<div class="amount"><b>R$ 299</b><span>por mês, no plano mensal</span></div>
+<p class="terms">Cobrança mês a mês, com NFS-e. Cancele quando quiser.</p>
+<a class="btn btn-w" href="https://www.asaas.com/000/c/xpzs2nqpzvreye1k">Assinar o plano mensal</a>
+</div>
+<ul class="incl">
+<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg>Consultas e notas SOAP ilimitadas</li>
+<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg>Revisão guiada com alertas “verificar”</li>
+<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg>Histórico completo por paciente e Perguntar à IA</li>
+<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg>Atualizações contínuas do aplicativo e da IA</li>
+</ul>
+</div>
+
+<div class="plan cl">
+<div class="who"><b>Clínicas e equipes · 2+ médicos</b></div>
+<h3>Um plano sob medida para a sua clínica.</h3>
+<p>Conte quantos médicos vão usar o Auscult e como a equipe trabalha. Respondemos com uma proposta.</p>
+<ul>
+<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg>Licenças múltiplas, uma por médico</li>
+<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg>Faturamento único por CNPJ, com NFS-e</li>
+<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg>Implantação acompanhada</li>
+</ul>
+<div class="sp"></div>
+<a class="btn btn-g" href="mailto:contact@fenthorior.com?subject=Auscult%20para%20Cl%C3%ADnicas">Fale conosco</a>
+</div>
+</div>
+
+<div class="guar">
+<span class="seven" aria-hidden="true">7</span>
+<div><b>Sete dias de garantia incondicional.</b>
+<p>Teste o Auscult na rotina real do seu consultório. Se não economizar seu tempo ou não fizer sentido para você, peça o reembolso em até 7 dias e devolvemos 100% do valor, sem burocracia (art. 49 do CDC). A chave de acesso chega por e-mail logo após a confirmação do pagamento.</p></div>
+</div>
+
+<div class="why">
+<div>
+<p class="eyebrow">Por que assinatura</p>
+<h2 class="serif" style="margin-top:16px">Por que assinatura para um software que roda no seu computador?</h2>
+<p class="intro">Você não paga para nossos servidores ouvirem suas consultas. Você paga pela evolução contínua da IA e do aplicativo que economizam horas do seu consultório todos os meses.</p>
+</div>
+<ol class="reasons">
+<li><span class="n" aria-hidden="true">1</span><div><h3>Consultas ilimitadas, sem contar minutos</h3><p>Não existe relógio correndo em uma consulta longa nem cobrança extra no fim do mês. Atenda o quanto precisar pelo mesmo valor fixo.</p></div></li>
+<li><span class="n" aria-hidden="true">2</span><div><h3>IA médica e vocabulário em português sempre atualizados</h3><p>Mantemos, testamos e evoluímos continuamente a inteligência artificial que transcreve, separa as falas e escreve a Nota SOAP, junto ao vocabulário médico brasileiro (incluindo nomes de medicamentos da Anvisa e termos clínicos do dia a dia). Tudo atualiza direto no aplicativo, sem você precisar configurar nada.</p></div></li>
+<li><span class="n" aria-hidden="true">3</span><div><h3>Sempre funcionando no seu computador, com suporte direto</h3><p>Acompanhamos cada atualização do macOS e do Windows para o Auscult nunca deixar você na mão — e quando precisar de ajuda, você fala em português direto com quem faz o produto.</p></div></li>
+<li><span class="n" aria-hidden="true">4</span><div><h3>Se paga no tempo ganho em cada atendimento</h3><p>Em vez de perder minutos digitando entre um paciente e outro ou passar a noite fechando prontuários, você termina a nota na hora e encerra o dia no horário.</p></div></li>
+<li><span class="n" aria-hidden="true">5</span><div><h3>Seus prontuários continuam sempre com você</h3><p>Se um dia cancelar, o aplicativo continua abrindo suas consultas, notas e prontuários em modo somente leitura, para consultar e exportar quando quiser. Seus dados nunca ficam presos na nuvem.</p></div></li>
+</ol>
+</div>
+</div>
+</section>
+
+<section class="sec faq" id="duvidas" aria-labelledby="duvidash">
+<div class="wrap faqgrid">
+<div class="sticky">
+<p class="eyebrow">Dúvidas frequentes</p>
+<h2 class="serif h2" id="duvidash" style="margin-top:16px">O que médicos perguntam antes de <em>assinar.</em></h2>
+<p class="lead" style="margin-top:22px">Não achou a sua? Escreva para <a href="mailto:contact@fenthorior.com">contact@fenthorior.com</a>.</p>
+</div>
+<div>
+<details><summary>O áudio da consulta sai do meu computador em algum momento?</summary><p>Não. A gravação, a transcrição, a separação entre médico e paciente e a escrita da Nota SOAP acontecem inteiramente no seu computador. Nenhum áudio, transcrição, nota ou dado clínico vai para a internet.</p></details>
+<details><summary>Então para que o Auscult precisa de internet?</summary><p>Apenas para duas coisas: baixar e atualizar a inteligência artificial do aplicativo e confirmar que a sua assinatura está ativa na ativação e na renovação. Se a internet cair, o Auscult continua funcionando normalmente por até 7 dias — sua rotina não depende de conexão.</p></details>
+<details><summary>E se a IA escrever algo que não foi dito na consulta?</summary><p>O Auscult compara cada ponto da nota com a transcrição da conversa e marca com “verificar” tudo o que não conseguiu confirmar. Ao clicar em Conferir afirmação, você vê o trecho exato da fala. A nota é sempre um rascunho: nada entra no prontuário sem a sua revisão.</p></details>
+<details><summary>Preciso avisar o paciente que a consulta está sendo gravada?</summary><p>Sim. Assim como em qualquer gravação de atendimento, informe o paciente e obtenha o consentimento dele. O Auscult protege o sigilo garantindo que o áudio nunca saia do seu computador, e a condução ética da consulta continua com você.</p></details>
+<details><summary>Em quais computadores o Auscult funciona?</summary><p><strong>Mac:</strong> qualquer Mac com chip Apple Silicon (M1 ou superior) e macOS 14 ou mais recente.<br><strong>Windows:</strong> Windows 11 com pelo menos 16 GB de RAM (em preparação, será distribuído pela Microsoft Store).</p></details>
+<details><summary>O Auscult faz diagnóstico ou substitui meu prontuário eletrônico?</summary><p>Não. O Auscult é um assistente de documentação clínica: ele redige o rascunho da Nota SOAP para você revisar, aprovar e copiar para o seu prontuário eletrônico se quiser. Não é dispositivo médico, não faz diagnóstico e não define conduta.</p></details>
+<details><summary>Como funciona o pagamento e quando começo a usar?</summary><p>O pagamento é em reais, com emissão de NFS-e. Você pode pagar por PIX, boleto ou cartão de crédito. Assim que o pagamento é confirmado, sua chave de acesso chega por e-mail na hora — basta colar no aplicativo e começar a atender.</p></details>
+<details><summary>O que acontece com as minhas consultas se eu cancelar?</summary><p>Tudo continua salvo no seu computador. Mesmo após o cancelamento, o aplicativo continua abrindo suas consultas, notas e prontuários em modo somente leitura, para consultar e exportar quando precisar. E nos primeiros 7 dias você tem garantia incondicional (art. 49 do CDC).</p></details>
+</div>
+</div>
+</section>
+
+<section class="final" id="download" aria-labelledby="finalh">
+<div class="finalbox">
+<h2 class="serif" id="finalh">A próxima consulta pode ser <em>só conversa.</em></h2>
+<p class="lead">Ganhe tempo em cada atendimento, feche o prontuário na hora e mantenha o sigilo no seu computador.</p>
+<div class="cta">
+<a class="btn btn-p" href="#precos">Assinar com 7 dias de garantia</a>
+<a class="btn btn-g" href="mailto:contact@fenthorior.com?subject=Auscult">Falar com a gente</a>
+</div>
+<div class="dl">
+<div class="dlrow">
+<div class="os"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"></rect><path d="M8 20h8M12 16v4"></path></svg>macOS</div>
+<p>Requisitos mínimos: Mac com chip Apple Silicon (M1 ou superior) e macOS 14 ou mais recente. Instalação simples e direta.</p>
+<a class="btn btn-b" href="https://downloads.fenthorior.com/auscult/Auscult-0.18.0-arm64.dmg"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"></path></svg>Baixar para Mac</a>
+</div>
+<div class="dlrow">
+<div class="os"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 11 4v7.5H3zM12 3.8 21 2.5v9H12zM3 12.5h8V20l-8-1.5zM12 12.5h9v9L12 20.2z"></path></svg>Windows 11 <span class="tag">Em breve</span></div>
+<p>Requisitos mínimos: Windows 11 e 16 GB de RAM. Será distribuído pela Microsoft Store — deixe seu contato e avisamos no lançamento.</p>
+<!-- TODO-WINDOWS-STORE: quando a listagem existir, trocar o link abaixo por um botão para https://get.microsoft.com/installer/download/<PRODUCT_ID> e remover a etiqueta "Em breve" -->
+<a class="btn btn-g" href="mailto:contact@fenthorior.com?subject=Avise-me%20do%20Auscult%20para%20Windows">Windows 11 — em breve · avise-me</a>
+</div>
+</div>
+</div>
+</section>
+
+</main>
+
+<footer>
+<div class="wrap foot">
+<div>
+<p><strong style="color:var(--ink)">Auscult</strong> é um assistente de documentação clínica. O médico revisa e aprova todo o conteúdo. Não é dispositivo médico e não faz diagnóstico.</p>
+<p>Fenthorior Soluções Digitais Ltda. · Florianópolis, SC, Brasil</p>
+<p>Os exemplos de consulta nesta página são fictícios e ilustrativos.</p>
+</div>
+<nav aria-label="Rodapé">
+<a href="mailto:contact@fenthorior.com">contact@fenthorior.com</a>
+<a href="https://fenthorior.com">fenthorior.com</a>
+<a href="#sigilo">Sigilo e privacidade</a>
+<a href="#precos">Preços e garantia</a>
+<a href="https://fenthorior.com/auscult/privacidade/">Privacidade</a>
+<a href="https://fenthorior.com/auscult/termos/">Termos de uso</a>
+</nav>
+</div>
+</footer>
+
+</body>
+</html>
