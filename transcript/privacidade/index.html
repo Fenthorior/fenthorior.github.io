@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — Transcript (Fenthorior)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #f4f6f1;
+  --panel: #e6ece0;
+  --ink: #1d2a21;
+  --muted: #55655a;
+  --leaf: #2f6b3f;
+  --rule: #c9d3c3;
+  --display: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+  --body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #141a16;
+    --panel: #1e2821;
+    --ink: #e4ebe2;
+    --muted: #9fb0a3;
+    --leaf: #8fcf9d;
+    --rule: #33423a;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+main {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+article { display: flex; flex-direction: column; gap: 1.6rem; }
+section { display: flex; flex-direction: column; gap: 0.7rem; }
+h1, h2 { font-family: var(--display); text-wrap: balance; margin: 0; line-height: 1.18; }
+h1 { font-size: 2.2rem; font-weight: 700; }
+h2 { font-size: 1.3rem; font-weight: 600; color: var(--leaf); }
+p, ul { margin: 0; }
+ul { padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.45rem; }
+.meta, .switch { color: var(--muted); font-size: 0.95rem; }
+a { color: var(--leaf); text-underline-offset: 0.15em; }
+.short {
+  background: var(--panel);
+  border-left: 4px solid var(--leaf);
+  border-radius: 6px;
+  padding: 1.15rem 1.3rem;
+}
+hr { border: 0; border-top: 1px solid var(--rule); margin: 0; }
+footer { border-top: 1px solid var(--rule); padding-top: 1.25rem; color: var(--muted); font-size: 0.95rem; }
+</style>
+</head>
+<body>
+<main>
+
+<article id="english" lang="en">
+  <header>
+    <section>
+      <p class="meta"><a href="https://transcript.fenthorior.com/">Transcript</a> · <a href="/transcript/termos/">Terms of Service</a> · <a href="/">Fenthorior</a></p>
+      <h1>Privacy Policy — Transcript</h1>
+      <p class="meta">Last updated: December 30, 2026</p>
+      <p class="switch"><a href="#portugues">Ler em português</a></p>
+    </section>
+  </header>
+
+  <p>This Privacy Policy explains how <strong>Fenthorior Soluções Digitais Ltda.</strong> (CNPJ 47.568.232/0001-04, Florianópolis, Brazil) handles personal data for the <strong>Transcript</strong> desktop application.</p>
+
+  <section class="short">
+    <h2>In short</h2>
+    <ul>
+      <li><strong>No audio, transcript, meeting summary, speaker voiceprint, or Ask AI prompt ever leaves your computer.</strong> Everything runs 100% locally on your hardware.</li>
+      <li>We never have access to your meetings and never train AI models on your content.</li>
+      <li>Network requests occur only to download local AI files and app updates, and to check your license key at activation and periodically on renewal (with a 7-day offline grace window).</li>
+      <li>If you cancel your subscription, your recordings and notes stay on your machine and remain browsable and exportable in <strong>read-only mode</strong>.</li>
+      <li>We never sell personal data or ship advertising trackers inside Transcript.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>1. Meeting data stays exclusively on your computer</h2>
+    <p>Audio recordings, transcripts, speaker voiceprints, meeting notes, action items, and Ask AI queries are processed and stored exclusively on your local disk (and encrypted at rest when you enable library lock). Fenthorior has no technical access to your files. You remain the sole controller of any recordings you make and are responsible for complying with applicable recording-notice and consent laws.</p>
+  </section>
+
+  <section>
+    <h2>2. Data processed by Fenthorior (billing &amp; licensing)</h2>
+    <ul>
+      <li><strong>Billing details:</strong> email address, billing name, and tax details collected at checkout by <strong>Stripe</strong> (USD payments) or <strong>Asaas</strong> (BRL payments). Fenthorior never stores raw credit card numbers.</li>
+      <li><strong>License records:</strong> issued license key (<code>TS-...</code>), subscription status, billing period end date, and an anonymous one-way hardware hash used only to bind seats to activated computers.</li>
+      <li><strong>Transactional email &amp; support:</strong> license key delivery via <strong>Resend</strong> and support emails sent to <a href="mailto:contact@fenthorior.com">contact@fenthorior.com</a>.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>3. Infrastructure &amp; subprocessors</h2>
+    <p>We use <strong>Stripe</strong> and <strong>Asaas</strong> (payments), <strong>Render</strong> (license API at <code>api.fenthorior.com</code>), <strong>Cloudflare R2</strong> (installers and local AI downloads at <code>downloads.fenthorior.com</code> and <code>models.fenthorior.com</code>), and <strong>Resend</strong> (transactional license emails).</p>
+  </section>
+
+  <section>
+    <h2>4. Retention &amp; your rights</h2>
+    <p>Invoicing records are retained as required by Brazilian tax law; license records are kept while your subscription exists. To request access, correction, or deletion of your billing/licensing record, write to <a href="mailto:contact@fenthorior.com">contact@fenthorior.com</a>.</p>
+  </section>
+</article>
+
+<hr>
+
+<article id="portugues" lang="pt-BR">
+  <header>
+    <section>
+      <h1>Política de Privacidade — Transcript</h1>
+      <p class="meta">Última atualização: 30 de dezembro de 2026</p>
+      <p class="switch"><a href="#english">Read in English</a></p>
+    </section>
+  </header>
+
+  <p>Esta Política de Privacidade descreve como a <strong>Fenthorior Soluções Digitais Ltda.</strong> (CNPJ 47.568.232/0001-04) trata dados no aplicativo <strong>Transcript</strong>, conforme a LGPD (Lei nº 13.709/2018).</p>
+  <ul>
+    <li><strong>Processamento 100% local:</strong> nenhum áudio, transcrição, voz cadastrada, ata ou pergunta à IA sai do seu computador.</li>
+    <li><strong>Licenciamento e cobrança:</strong> tratamos apenas e-mail, dados de faturamento (via <strong>Stripe</strong> em USD ou <strong>Asaas</strong> em BRL), chave <code>TS-...</code> e hash anônimo do hardware para ativação e renovação periódica.</li>
+    <li><strong>Direitos do titular:</strong> solicitações de acesso, correção ou exclusão podem ser enviadas para <a href="mailto:contact@fenthorior.com">contact@fenthorior.com</a>.</li>
+  </ul>
+</article>
+
+<footer>
+  <p>© 2026 Fenthorior Soluções Digitais Ltda. · CNPJ 47.568.232/0001-04 · <a href="https://transcript.fenthorior.com/">Transcript</a> · <a href="/transcript/termos/">Terms of Service</a></p>
+</footer>
+
+</main>
+</body>
+</html>

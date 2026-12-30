@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Política de Privacidade — Auscult (Fenthorior)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #f4f6f1;
+  --panel: #e6ece0;
+  --ink: #1d2a21;
+  --muted: #55655a;
+  --leaf: #2f6b3f;
+  --rule: #c9d3c3;
+  --display: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+  --body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #141a16;
+    --panel: #1e2821;
+    --ink: #e4ebe2;
+    --muted: #9fb0a3;
+    --leaf: #8fcf9d;
+    --rule: #33423a;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+main {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+article { display: flex; flex-direction: column; gap: 1.6rem; }
+section { display: flex; flex-direction: column; gap: 0.7rem; }
+h1, h2 { font-family: var(--display); text-wrap: balance; margin: 0; line-height: 1.18; }
+h1 { font-size: 2.2rem; font-weight: 700; }
+h2 { font-size: 1.3rem; font-weight: 600; color: var(--leaf); }
+p, ul { margin: 0; }
+ul { padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.45rem; }
+.meta { color: var(--muted); font-size: 0.95rem; }
+a { color: var(--leaf); text-underline-offset: 0.15em; }
+.short {
+  background: var(--panel);
+  border-left: 4px solid var(--leaf);
+  border-radius: 6px;
+  padding: 1.15rem 1.3rem;
+}
+footer { border-top: 1px solid var(--rule); padding-top: 1.25rem; color: var(--muted); font-size: 0.95rem; }
+</style>
+</head>
+<body>
+<main>
+
+<article lang="pt-BR">
+  <header>
+    <section>
+      <p class="meta"><a href="https://auscult.fenthorior.com/">Auscult</a> · <a href="/auscult/termos/">Termos de Uso</a> · <a href="/">Fenthorior</a></p>
+      <h1>Política de Privacidade — Auscult</h1>
+      <p class="meta">Última atualização: 30 de dezembro de 2026</p>
+    </section>
+  </header>
+
+  <p>Esta Política de Privacidade descreve como a <strong>Fenthorior Soluções Digitais Ltda.</strong> (CNPJ 47.568.232/0001-04, Florianópolis/SC, Brasil) trata dados pessoais relacionados ao aplicativo <strong>Auscult</strong>, em conformidade com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018 — LGPD).</p>
+
+  <section class="short">
+    <h2>Em resumo</h2>
+    <ul>
+      <li><strong>Nenhum áudio de consulta, transcrição, nota SOAP, prontuário, perfil de voz ou pergunta à IA sai do seu computador.</strong> Todo o processamento acontece 100% localmente na sua máquina.</li>
+      <li>A Fenthorior não recebe, não armazena e não tem acesso técnico aos dados clínicos dos seus pacientes, nem utiliza esses dados para treinar modelos de IA.</li>
+      <li>O aplicativo acessa a internet apenas para baixar pacotes locais de IA e atualizações, e para validar sua chave de licença na ativação e periodicamente na renovação (com tolerância de 7 dias offline).</li>
+      <li>Se você cancelar a assinatura, seus arquivos permanecem no seu computador e o Auscult continua acessível em <strong>modo somente leitura</strong> para consulta e exportação.</li>
+      <li>Não vendemos dados pessoais e não incluímos rastreadores de publicidade no aplicativo.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>1. Dados clínicos e de pacientes (100% locais)</h2>
+    <p>Gravações de consultas, transcrições, notas SOAP, resumos longitudinais, prontuários e perguntas feitas à IA são processados e armazenados exclusivamente no seu computador, protegidos por senha quando você ativa o bloqueio da biblioteca. A Fenthorior nunca tem acesso a esses dados.</p>
+    <p>Nos termos da LGPD, <strong>o médico ou clínica é o controlador exclusivo dos dados de pacientes</strong> registrados localmente no Auscult, sendo responsável pelo sigilo profissional, pela guarda do dispositivo e por informar ou obter eventual consentimento do paciente para a gravação da consulta.</p>
+  </section>
+
+  <section>
+    <h2>2. Dados tratados pela Fenthorior (assinatura e licenciamento)</h2>
+    <p>Para emitir sua chave de licença, processar pagamentos, emitir NFS-e e prestar suporte, tratamos apenas os dados cadastrais mínimos:</p>
+    <ul>
+      <li><strong>Faturamento e NFS-e:</strong> nome, e-mail, CPF/CNPJ e endereço fiscal informados no checkout, processados pelo <strong>Asaas</strong> (pagamentos em reais via PIX ou cartão de crédito e emissão de NFS-e). A Fenthorior não armazena dados de cartão de crédito.</li>
+      <li><strong>Licenciamento:</strong> chave de licença (<code>AU-...</code>), status da assinatura (ativa, renovada ou revogada), data de vigência e um identificador anônimo derivado do hardware do computador para vincular a licença à máquina ativada.</li>
+      <li><strong>E-mail transacional e suporte:</strong> envio da chave de licença via <strong>Resend</strong> e mensagens enviadas voluntariamente para <a href="mailto:contact@fenthorior.com">contact@fenthorior.com</a>.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>3. Infraestrutura e operadores</h2>
+    <ul>
+      <li><strong>Asaas:</strong> processamento de pagamentos em reais e emissão de nota fiscal de serviço (NFS-e).</li>
+      <li><strong>Render:</strong> servidor de validação de licenças (<code>api.fenthorior.com</code>).</li>
+      <li><strong>Cloudflare R2:</strong> hospedagem de instaladores e pacotes locais de IA (<code>downloads.fenthorior.com</code> e <code>models.fenthorior.com</code>).</li>
+      <li><strong>Resend:</strong> entrega de e-mails transacionais com sua chave de licença.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>4. Seus direitos (LGPD) e retenção</h2>
+    <p>Os dados fiscais são mantidos pelo prazo legal exigido pela legislação tributária brasileira e os registros de licença enquanto a assinatura existir. Para exercer seus direitos de acesso, correção ou exclusão dos seus dados cadastrais (Art. 18 da LGPD), escreva para <a href="mailto:contact@fenthorior.com">contact@fenthorior.com</a>.</p>
+  </section>
+</article>
+
+<footer>
+  <p>© 2026 Fenthorior Soluções Digitais Ltda. · CNPJ 47.568.232/0001-04 · <a href="https://auscult.fenthorior.com/">Auscult</a> · <a href="/auscult/termos/">Termos de Uso</a></p>
+</footer>
+
+</main>
+</body>
+</html>
